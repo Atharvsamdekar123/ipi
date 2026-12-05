@@ -1,0 +1,29 @@
+// Function to fetch user data from a placeholder API
+async function fetchUserData(userId) {
+  const url = `https://typicode.com{userId}`;
+  
+  try {
+    // Send a GET request to the API
+    const response = await fetch(url);
+    
+    // Check if the HTTP request was successful
+    if (!response.ok) {
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+    
+    // Parse the JSON response body
+    const userData = await response.json();
+    return userData;
+    
+  } catch (error) {
+    console.error("Failed to fetch user:", error.message);
+    return null;
+  }
+}
+
+// Execute the function and log the formatted output
+fetchUserData(1).then(user => {
+  if (user) {
+    console.log(`User Found: ${user.name} works at ${user.company.name}`);
+  }
+});
